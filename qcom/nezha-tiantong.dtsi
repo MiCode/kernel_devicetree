@@ -1,0 +1,655 @@
+#include <dt-bindings/clock/qcom,gcc-canoe.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/interconnect/qcom,canoe.h>
+#include <dt-bindings/gpio/gpio.h>
+
+&tlmm {
+    /* tiantong uart0 pin - QUP3_SE2 */
+    qupv3_se15_2uart_pins: qupv3_se15_2uart_pins {
+        qupv3_se15_default_tx: qupv3_se15_default_tx {
+            mux {
+                pins = "gpio14";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio14";
+                drive-strength = <2>;
+                bias-pull-up;
+            };
+        };
+
+        qupv3_se15_default_rx: qupv3_se15_default_rx {
+            mux {
+                pins = "gpio15";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio15";
+                drive-strength = <2>;
+                bias-pull-down;
+            };
+        };
+
+        qupv3_se15_2uart_tx_active: qupv3_se15_2uart_tx_active {
+            mux {
+                pins = "gpio14";
+                function = "qup3_se2_l2";
+            };
+            config {
+                pins = "gpio14";
+                drive-strength = <2>;
+                bias-disable;
+            };
+        };
+ 
+        qupv3_se15_2uart_rx_active: qupv3_se15_2uart_rx_active {
+            mux {
+                pins = "gpio15";
+                function = "qup3_se2_l3";
+            }; 
+            config {
+                pins = "gpio15";
+                drive-strength = <2>;
+                bias-disable;
+            };
+        };
+ 
+        qupv3_se15_2uart_tx_sleep: qupv3_se15_2uart_tx_sleep {
+            mux {
+                pins = "gpio14";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio14";
+                drive-strength = <2>;
+                bias-disable;
+            };
+        };
+    
+        qupv3_se15_2uart_rx_sleep: qupv3_se15_2uart_rx_sleep {
+            mux {
+                pins = "gpio15";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio15";
+                drive-strength = <2>;
+                bias-disable;
+            };
+        };
+    };
+
+    /* tiantong uart1 pin - QUP1_SE6 */
+    qupv3_se6_2uart_pins: qupv3_se6_2uart_pins {
+        qupv3_se6_default_tx: qupv3_se6_default_tx {
+            mux {
+                pins = "gpio58";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio58";
+                drive-strength = <2>;
+                bias-pull-up;
+            };
+        };
+
+        qupv3_se6_default_rx: qupv3_se6_default_rx {
+            mux {
+                pins = "gpio59";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio59";
+                drive-strength = <2>;
+                bias-pull-down;
+            };
+        };
+
+        qupv3_se6_2uart_tx_active: qupv3_se6_2uart_tx_active {
+            mux {
+                pins = "gpio58";
+                function = "qup1_se6_l2";
+            };
+            config {
+                pins = "gpio58";
+                drive-strength = <2>;
+                bias-disable;
+            };
+        };
+ 
+        qupv3_se6_2uart_rx_active: qupv3_se6_2uart_rx_active {
+            mux {
+                pins = "gpio59";
+                function = "qup1_se6_l3";
+            };
+            config {
+                pins = "gpio59";
+                drive-strength = <2>;
+                bias-disable;
+            };
+        };
+
+        qupv3_se6_2uart_tx_sleep: qupv3_se6_2uart_tx_sleep {
+            mux {
+                pins = "gpio58";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio58";
+                drive-strength = <2>;
+                bias-disable;
+            };
+        };
+
+        qupv3_se6_2uart_rx_sleep: qupv3_se6_2uart_rx_sleep {
+            mux {
+                pins = "gpio59";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio59";
+                drive-strength = <2>;
+                bias-disable;
+            };
+        };
+    };
+
+    satellite_dxs702_ap_sleep_bp_ctl: satellite_dxs702_ap_sleep_bp_ctl {
+        mux {
+            pins = "gpio82";
+            function = "gpio";
+        };
+        config {
+            pins = "gpio82";
+            drive-strength = <2>;
+            bias-disable;
+            output-enable;
+        };
+    };
+
+    satellite_dxs702_bp_sleep_ap_ctl: satellite_dxs702_bp_sleep_ap_ctl {
+        mux {
+            pins = "gpio88";
+            function = "gpio";
+        };
+        config {
+            pins = "gpio88";
+            drive-strength = <2>;
+            bias-disable;
+            input-enable;
+        };
+    };
+
+    satellite_dxs702_rst_ctl: satellite_dxs702_rst_ctl {
+        mux {
+            pins = "gpio115";
+            function = "gpio";
+        };
+        config {
+            pins = "gpio115";
+            drive-strength = <2>;
+            bias-disable;
+            output-enable;
+        };
+    };
+
+    satellite_tt_shifter_en: satellite_tt_shifter_en {
+        mux {
+            pins = "gpio148";
+            function = "gpio";
+        };
+        config {
+                pins = "gpio148";
+                drive-strength = <2>;
+                bias-disable;
+                output-enable;
+        };
+    };
+
+    /* et5907mv pmic rst & irq pin */
+    pmic_enable_active: pmic_enable_active {
+        mux {
+            pins = "gpio160";
+            function = "gpio";
+        };
+        config {
+            pins = "gpio160";
+            bias-disable;
+            drive-strength = <2>;
+            output-high;
+        };
+    };
+    pmic_enable_suspend: pmic_enable_suspend {
+        mux {
+            pins = "gpio160";
+            function = "gpio";
+        };
+        config {
+            pins = "gpio160";
+            bias-pull-down;
+            drive-strength = <2>;
+            output-low;
+        };
+    };
+    pmic_irq_active: pmic_irq_active {
+        mux {
+            pins = "gpio172";
+            function = "gpio";
+        };
+        config {
+            pins = "gpio172";
+            bias-pull-down;
+            drive-strength = <2>;
+            input-enable;
+        };
+    };   
+};
+
+&tlmm {
+	qcom,gpios-reserved = <28 29 30 31 36 37 38 39 40 41 42 43 74 119 144 145 146 147>;
+};
+
+/* qupv3_se6_2uart - uart1 node */
+&qupv3_1 {
+	qupv3_se6_2uart: qcom,qup_uart@a98000 {
+        compatible = "qcom,msm-geni-serial-hs";
+        reg = <0xa98000 0x4000>;
+        reg-names = "se_phys";
+        interrupts-extended = <&intc GIC_SPI 834 IRQ_TYPE_LEVEL_HIGH>;
+        clock-names = "se-clk";
+        clocks = <&gcc GCC_QUPV3_WRAP1_S6_CLK>;
+        interconnect-names = "qup-core", "qup-config", "qup-memory";
+        interconnects =
+        <&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+        <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+        <&aggre1_noc MASTER_QUP_1 &mc_virt  SLAVE_EBI1>;
+        pinctrl-names = "default", "active", "sleep", "shutdown";
+        pinctrl-0 = <&qupv3_se6_default_tx>, <&qupv3_se6_default_rx>;
+        pinctrl-1 = <&qupv3_se6_2uart_tx_active>, <&qupv3_se6_2uart_rx_active>;
+        pinctrl-2 = <&qupv3_se6_2uart_tx_sleep>, <&qupv3_se6_2uart_rx_sleep>;
+        pinctrl-3 = <&qupv3_se6_default_tx>, <&qupv3_se6_default_rx>;
+        qcom,auto-suspend-disable;
+        status = "ok";
+    };
+};
+
+/* qupv3_se15_2uart - uart0 node */
+&qupv3_3 {
+	qupv3_se15_2uart: qcom,qup_uart@1988000 {
+        compatible = "qcom,msm-geni-serial-hs";
+        reg = <0x1988000 0x4000>;
+        reg-names = "se_phys";
+        interrupts-extended = <&intc GIC_SPI 584 IRQ_TYPE_LEVEL_HIGH>;
+        clock-names = "se-clk";
+        clocks = <&gcc GCC_QUPV3_WRAP3_S2_CLK>;
+        interconnect-names = "qup-core", "qup-config", "qup-memory";
+        interconnects =
+        <&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+        <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+        <&aggre2_noc MASTER_QUP_3 &mc_virt  SLAVE_EBI1>;
+        pinctrl-names = "default", "active", "sleep", "shutdown";
+        pinctrl-0 = <&qupv3_se15_default_tx>, <&qupv3_se15_default_rx>;
+        pinctrl-1 = <&qupv3_se15_2uart_tx_active>, <&qupv3_se15_2uart_rx_active>;
+        pinctrl-2 = <&qupv3_se15_2uart_tx_sleep>, <&qupv3_se15_2uart_rx_sleep>;
+        pinctrl-3 = <&qupv3_se15_default_tx>, <&qupv3_se15_default_rx>;
+        qcom,auto-suspend-disable;
+        status = "ok";
+    };
+};
+
+/* qupv3_se10_i2c - et5907mv_i2c and hl7603_i2c node */
+&qupv3_se10_i2c {
+    status = "ok";
+    et5907mv_pm:etek,ldo@35 {
+        compatible = "etek,et5907mv";
+        reg = <0x35>; /*slave address*/
+        index = <0>;
+        pinctrl-names = "et5907mv_enable", "et5907mv_disable";
+        pinctrl-0 = <&pmic_enable_active>, <&pmic_irq_active>;
+        pinctrl-1 = <&pmic_enable_suspend>;
+        et5907mv_regulator_l1:etek,et5907mv@0{
+            offset = /bits/ 16 <0x0000>;
+            regulator-name ="et5907mv-regulator-l1";
+            regulator-min-microvolt = <800000>;
+            regulator-max-microvolt = <1800000>;
+            min-dropout-voltage = <80000>;
+            init-voltage = <800000>;
+            iout_ua = <1200000>;
+        };
+        et5907mv_regulator_l2:etek,et5907mv@1{
+            offset = /bits/ 16 <0x0001>;
+            regulator-name ="et5907mv-regulator-l2";
+            regulator-min-microvolt = <800000>;
+            regulator-max-microvolt = <1800000>;
+            min-dropout-voltage = <80000>;
+            init-voltage = <1300000>;
+            iout_ua = <1200000>;
+        };
+        et5907mv_regulator_l3:etek,et5907mv@2{
+            offset = /bits/ 16 <0x0002>;
+            regulator-name ="et5907mv-regulator-l3";
+            regulator-min-microvolt = <1500000>;
+            regulator-max-microvolt = <3750000>;
+            min-dropout-voltage = <85000>;
+            init-voltage = <1800000>;
+            iout_ua = <400000>;
+        };
+        et5907mv_regulator_l4:etek,et5907mv@3{
+            offset = /bits/ 16 <0x0003>;
+            regulator-name ="et5907mv-regulator-l4";
+            regulator-min-microvolt = <1500000>;
+            regulator-max-microvolt = <3750000>;
+            min-dropout-voltage = <85000>;
+            init-voltage = <2800000>;
+            iout_ua = <400000>;
+        };
+        et5907mv_regulator_l5:etek,et5907mv@4{
+            offset = /bits/ 16 <0x0004>;
+            regulator-name ="et5907mv-regulator-l5";
+            regulator-min-microvolt = <1500000>;
+            regulator-max-microvolt = <3750000>;
+            min-dropout-voltage = <85000>;
+            init-voltage = <1800000>;
+            iout_ua = <400000>;
+        };
+        et5907mv_regulator_l6:etek,et5907mv@5{
+            offset = /bits/ 16 <0x0005>;
+            regulator-name ="et5907mv-regulator-l6";
+            regulator-min-microvolt = <1500000>;
+            regulator-max-microvolt = <3750000>;
+            min-dropout-voltage = <85000>;
+            init-voltage = <1800000>;
+            iout_ua = <400000>;
+        };
+        et5907mv_regulator_l7:etek,et5907mv@6{
+            offset = /bits/ 16 <0x0006>;
+            regulator-name ="et5907mv-regulator-l7";
+            regulator-min-microvolt = <1500000>;
+            regulator-max-microvolt = <3750000>;
+            min-dropout-voltage = <85000>;
+            init-voltage = <1800000>;
+            iout_ua = <400000>;
+        };
+    };
+
+    hl7603_pm:halo,ldo@55 {
+        compatible = "tiantong,dcdc";
+        reg = <0x55>;/*slave address*/
+        index = <0>;
+        pinctrl-names = "hl7603_enable", "hl7603_disable";
+        pinctrl-0 = <&pmic_enable_active>, <&pmic_irq_active>;
+        pinctrl-1 = <&pmic_enable_suspend>;
+        hl7603_regulator_l1:etek,hl7603@0{
+            offset = /bits/ 16 <0x0006>;
+            regulator-name ="hl7603-regulator-l1";
+            regulator-min-microvolt = <2700000>;
+            regulator-max-microvolt = <5500000>;
+            min-dropout-voltage = <50000>;
+            init-voltage = <4600000>;
+            iout_ua = <400000>;
+        };
+    };
+};
+
+/* PMIC-PMH0101 GPIO */
+&pmh0101_gpios {
+    pmh0101_gpio8_dig_out {
+        pmh0101_gpio8_dig_out_default: pmh0101_gpio8_dig_out_default {
+            pins = "gpio8";
+            function = "normal";
+            power-source = <2>; /* 1.2v */
+            output-high;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0101_gpio10_dig_out {
+        pmh0101_gpio10_dig_out_default: pmh0101_gpio10_dig_out_default {
+            pins = "gpio10";
+            function = "normal";
+            power-source = <2>; /* 1.2v */
+            output-high;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0101_gpio13_dig_out {
+        pmh0101_gpio13_dig_out_default: pmh0101_gpio13_dig_out_default {
+            pins = "gpio13";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0101_gpio14_dig_out {
+        pmh0101_gpio14_dig_out_default: pmh0101_gpio14_dig_out_default {
+            pins = "gpio14";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0101_gpio15_dig_out {
+        pmh0101_gpio15_dig_out_default: pmh0101_gpio15_dig_out_default {
+            pins = "gpio15";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0101_gpio16_dig_out {
+        pmh0101_gpio16_dig_out_default: pmh0101_gpio16_dig_out_default {
+            pins = "gpio16";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0101_gpio18_dig_out {
+        pmh0101_gpio18_dig_out_default: pmh0101_gpio18_dig_out_default {
+            pins = "gpio18";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+};
+
+/* PMIC-PMIH0110_D GPIO */
+&pmh0110_d_gpios {
+    pmh0110_d_gpio5_dig_out {
+        pmh0110_d_gpio5_dig_out_default: pmh0110_d_gpio5_dig_out_default {
+            pins = "gpio5";
+            function = "normal";
+            power-source = <1>; /* 1.8v */
+            output-high;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0110_d_gpio6_dig_out {
+        pmh0110_d_gpio6_dig_out_default: pmh0110_d_gpio6_dig_out_default {
+            pins = "gpio6";
+            function = "normal";
+            power-source = <1>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0110_d_gpio7_dig_out {
+        pmh0110_d_gpio7_dig_out_default: pmh0110_d_gpio7_dig_out_default {
+            pins = "gpio7";
+            function = "normal";
+            power-source = <1>; /* 1.8v */
+            output-high;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0110_d_gpio8_dig_out {
+        pmh0110_d_gpio8_dig_out_default: pmh0110_d_gpio8_dig_out_default {
+            pins = "gpio8";
+            function = "normal";
+            power-source = <1>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0110_d_gpio9_dig_out {
+        pmh0110_d_gpio9_dig_out_default: pmh0110_d_gpio9_dig_out_default {
+            pins = "gpio9";
+            function = "normal";
+            power-source = <1>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0110_d_gpio13_dig_out {
+        pmh0110_d_gpio13_dig_out_default: pmh0110_d_gpio13_dig_out_default {
+            pins = "gpio13";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0110_d_gpio14_dig_out {
+        pmh0110_d_gpio14_dig_out_default: pmh0110_d_gpio14_dig_out_default {
+            pins = "gpio14";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+};
+
+/* PMIC-PMIH0110_I GPIO */
+&pmh0110_i_gpios {
+    pmh0110_i_gpio13_dig_out {
+        pmh0110_i_gpio13_dig_out_default: pmh0110_i_gpio13_dig_out_default {
+            pins = "gpio13";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+    pmh0110_i_gpio14_dig_out {
+        pmh0110_i_gpio14_dig_out_default: pmh0110_i_gpio14_dig_out_default {
+            pins = "gpio14";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+};
+
+/* PMIC-PMK8850 GPIO */
+&pmk8850_gpios {
+    /* 删除对alt_sleep_clk_default节点的引用 */
+    /delete-property/ pinctrl-0;
+    /delete-property/ pinctrl-names;
+
+    pmk8850_gpio1_dig_out {
+        pmk8850_gpio1_dig_out_default: pmk8850_gpio1_dig_out_default {
+            pins = "gpio1";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            input-enable;
+            bias-disable;
+        };
+    };
+
+    pmk8850_gpio3_dig_out {
+        pmk8850_gpio3_dig_out_default: pmk8850_gpio3_dig_out_default {
+            pins = "gpio3";
+            function = "normal";
+            power-source = <0>; /* 1.8v */
+            output-low;
+            input-disable;
+            bias-disable;
+        };
+    };
+};
+
+/* uart0-ttyHS5, uart1-ttyHS4 */
+&aliases {
+hsuart4 = "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a98000";
+hsuart5 = "/soc/qcom,qupv3_3_geni_se@19c0000/qcom,qup_uart@1988000";
+};
+
+&soc {
+    tiantong_mdm {
+        compatible = "mdm,gpio-tiantong-dxs702";
+        interrupt-parent = <&tlmm>;
+        interrupts = <88 0x0>, <172 0x0>;
+        debounce-time = <30>;
+        ttvddcore0p8-supply     = <&et5907mv_regulator_l1>;
+        ttrfavdd1p3-supply      = <&et5907mv_regulator_l2>;
+        ttvddsim1p8-supply      = <&et5907mv_regulator_l3>;
+        ttlna2p8-supply         = <&et5907mv_regulator_l4>;
+        ttvddio1p8-supply       = <&et5907mv_regulator_l5>;
+        ttvccflash1p8-supply    = <&et5907mv_regulator_l6>;
+        ttrf1p8-supply          = <&et5907mv_regulator_l7>;
+        ttdcdcpavcc4p6-supply   = <&hl7603_regulator_l1>; 
+        gpio-ap-sleep-bp        = <&tlmm 82 0x0>;
+        gpio-bp-sleep-ap        = <&tlmm 88 0x0>;
+        gpio-ap-status-bp       = <&pmk8850_gpios 3 GPIO_ACTIVE_LOW>;
+        gpio-bp-status-ap       = <&pmk8850_gpios 1 GPIO_ACTIVE_LOW>;
+        gpio-bbic-rst           = <&tlmm 115 0x0>;
+        gpio-pmic-rst           = <&tlmm 160 0x0>;
+        gpio-pmic-irq           = <&tlmm 172 0x0>;
+        gpio-tt-shifter-en      = <&tlmm 148 0x0>;
+        gpio-boot-mode1         = <&pmh0101_gpios 13 GPIO_ACTIVE_LOW>;
+        gpio-ls-boot-sel        = <&pmh0110_d_gpios 9 GPIO_ACTIVE_LOW>;
+        gpio-sat-rxfem-c0       = <&pmh0110_d_gpios 14 GPIO_ACTIVE_LOW>;
+        gpio-xw-safeic-en       = <&pmh0101_gpios 14 GPIO_ACTIVE_LOW>;
+        gpio-tt-vddio-1p8-en    = <&pmh0101_gpios 15 GPIO_ACTIVE_LOW>;
+        gpio-uim-ls-tt-en       = <&pmh0101_gpios 16 GPIO_ACTIVE_LOW>;
+        gpio-uim1-ls-en         = <&pmh0101_gpios 8 GPIO_ACTIVE_LOW>;
+        gpio-uim2-ls-en         = <&pmh0101_gpios 10 GPIO_ACTIVE_LOW>;
+        gpio-vdd-sim1-qc-en     = <&pmh0110_d_gpios 5 GPIO_ACTIVE_LOW>;
+        gpio-vdd-sim1-tt-en     = <&pmh0110_d_gpios 6 GPIO_ACTIVE_LOW>;
+        gpio-vdd-sim2-qc-en     = <&pmh0110_d_gpios 7 GPIO_ACTIVE_LOW>;
+        gpio-vdd-sim2-tt-en     = <&pmh0110_d_gpios 8 GPIO_ACTIVE_LOW>;
+        gpio-sim-switch1-en     = <&pmh0110_i_gpios 13 GPIO_ACTIVE_LOW>;
+        gpio-sim-switch2-en     = <&pmh0110_i_gpios 14 GPIO_ACTIVE_LOW>;
+        gpio-tt-bd-sel          = <&pmh0110_d_gpios 13 GPIO_ACTIVE_LOW>;
+        gpio-ttprx-lna-ldo-en   = <&pmh0101_gpios 18 GPIO_ACTIVE_LOW>;
+        pinctrl-names           = "default";
+        pinctrl-0   = <&satellite_dxs702_ap_sleep_bp_ctl>,
+                <&satellite_dxs702_bp_sleep_ap_ctl>,
+                <&pmk8850_gpio1_dig_out_default>,
+                <&pmk8850_gpio3_dig_out_default>,
+                <&satellite_tt_shifter_en>,
+                <&satellite_dxs702_rst_ctl>,
+                <&pmh0101_gpio13_dig_out_default>,
+                <&pmh0101_gpio15_dig_out_default>,
+                <&pmh0110_d_gpio9_dig_out_default>,
+                <&pmh0110_d_gpio5_dig_out_default>,
+                <&pmh0110_d_gpio6_dig_out_default>,
+                <&pmh0110_d_gpio7_dig_out_default>,
+                <&pmh0110_d_gpio8_dig_out_default>,
+                <&pmh0110_i_gpio13_dig_out_default>,
+                <&pmh0110_i_gpio14_dig_out_default>;
+    };
+};
